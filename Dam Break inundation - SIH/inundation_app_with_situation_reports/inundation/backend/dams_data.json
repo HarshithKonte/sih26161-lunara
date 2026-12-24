@@ -1,0 +1,112 @@
+{
+  "dams": [
+    {
+      "id": "bhakra",
+      "name": "Bhakra Dam",
+      "river": "Sutlej River",
+      "state": "Himachal Pradesh",
+      "lat": 31.4108,
+      "lon": 76.4328,
+      "crest_elevation_m": 518.16,
+      "reservoir_capacity_mcm": 9868,
+      "dam_height_m": 226,
+      "downstream_path": [
+        [76.4328, 31.4108],
+        [76.4200, 31.4020],
+        [76.3950, 31.3930],
+        [76.3750, 31.3850],
+        [76.3900, 31.3600],
+        [76.4300, 31.3300],
+        [76.4700, 31.2850],
+        [76.4988, 31.2350],
+        [76.5400, 31.2050],
+        [76.5635, 31.1820],
+        [76.5550, 31.1000],
+        [76.5236, 30.9667],
+        [76.3500, 30.9300],
+        [76.1939, 30.9133],
+        [76.0200, 30.9000],
+        [75.8700, 30.8800],
+        [75.7900, 31.0200],
+        [75.5000, 31.0700],
+        [75.2000, 31.1300],
+        [74.9753, 31.1544],
+        [74.7500, 31.0400],
+        [74.6225, 30.9331],
+        [74.5472, 30.9977]
+      ],
+      "elevation_m": [290, 278, 266, 255, 246, 237, 228, 220, 213, 207, 202, 197, 193, 189, 185, 181, 177, 173, 169, 166, 163, 161, 159],
+      "terrain": ["gorge", "gorge", "valley", "valley", "valley", "hills", "hills", "hills", "plains", "plains", "plains", "plains", "plains", "plains", "plains", "plains", "plains", "plains", "plains", "plains", "plains", "plains", "plains"],
+      "downstream_assets": [
+        {"name": "Nangal", "type": "town", "waypoint_index": 3, "population_estimate": 65000, "has_river_crossing": true},
+        {"name": "Anandpur Sahib", "type": "town", "waypoint_index": 7, "population_estimate": 16000, "has_river_crossing": false},
+        {"name": "Kiratpur Sahib", "type": "town", "waypoint_index": 9, "population_estimate": 7000, "has_river_crossing": false},
+        {"name": "Rupnagar (Ropar)", "type": "town", "waypoint_index": 11, "population_estimate": 65000, "has_river_crossing": true},
+        {"name": "Machhiwara", "type": "town", "waypoint_index": 13, "population_estimate": 25000, "has_river_crossing": false},
+        {"name": "Ludhiana", "type": "city", "waypoint_index": 15, "population_estimate": 1600000, "has_river_crossing": true},
+        {"name": "Phillaur", "type": "town", "waypoint_index": 16, "population_estimate": 25000, "has_river_crossing": true},
+        {"name": "Harike", "type": "village", "waypoint_index": 19, "population_estimate": 2000, "has_river_crossing": false},
+        {"name": "Ferozepur", "type": "city", "waypoint_index": 21, "population_estimate": 110000, "has_river_crossing": true}
+      ],
+      "notes": "Earth-and-gravity dam on the Sutlej, one of India's largest reservoirs (Gobind Sagar). downstream_path now traces the real Sutlej alignment: the gorge exit at Nangal, the westward jog then the swing back east through the Anandpur Dun valley past Anandpur Sahib and Kiratpur Sahib, the hill exit at Rupnagar (Ropar), the Punjab-plains meander past Machhiwara, Ludhiana and Phillaur, the Beas confluence at Harike, and on to Ferozepur/Hussainiwala at the Pakistan border. elevation_m/terrain are hand-estimated per-waypoint profiles (gorge -> valley -> hills -> plains) used to drive Manning's-equation depth/velocity and Muskingum-Cunge routing -- a stand-in for a real DEM-derived long-profile, not a surveyed one. downstream_assets pins these same towns as waypoint_index references into downstream_path, with rounded population figures (order-of-magnitude, for scenario prioritization only) and a hand-judged has_river_crossing flag for whichever bridges/crossings each situational report should flag as at risk -- not sourced from a census or roads GIS layer; see situation_report.py's module docstring."
+    },
+    {
+      "id": "hirakud",
+      "name": "Hirakud Dam",
+      "river": "Mahanadi River",
+      "state": "Odisha",
+      "lat": 21.5700,
+      "lon": 83.8700,
+      "crest_elevation_m": 192.0,
+      "reservoir_capacity_mcm": 8136,
+      "dam_height_m": 61,
+      "downstream_path": [
+        [83.8700, 21.5700],
+        [83.9100, 21.5300],
+        [83.9500, 21.4950],
+        [83.9812, 21.4669],
+        [84.0450, 21.4100],
+        [84.1150, 21.3400],
+        [84.1950, 21.2600],
+        [84.2650, 21.1800],
+        [84.3200, 21.0900]
+      ],
+      "elevation_m": [131, 123, 116, 109, 100, 92, 85, 79, 74],
+      "terrain": ["hills", "hills", "valley", "valley", "valley", "plains", "plains", "plains", "plains"],
+      "downstream_assets": [
+        {"name": "Sambalpur", "type": "city", "waypoint_index": 3, "population_estimate": 220000, "has_river_crossing": true}
+      ],
+      "notes": "One of the longest earthen dams in the world; frequent monsoon release events make it a well-documented flood-management case. downstream_path follows the Mahanadi through Sambalpur town just below the dam before continuing its southeast bend; the reach beyond Sambalpur is a smoothed approximation, not a surveyed centerline. elevation_m/terrain are hand-estimated (hill exit at Sambalpur easing into the Mahanadi plains) for the routing/depth model. downstream_assets only pins Sambalpur (the one town whose real coordinates we could confidently match to a path waypoint) -- honestly incomplete rather than guessing at unverified towns further down the smoothed reach; see situation_report.py's module docstring."
+    },
+    {
+      "id": "tehri",
+      "name": "Tehri Dam",
+      "river": "Bhagirathi River",
+      "state": "Uttarakhand",
+      "lat": 30.3778,
+      "lon": 78.4805,
+      "crest_elevation_m": 839.5,
+      "reservoir_capacity_mcm": 3540,
+      "dam_height_m": 260.5,
+      "downstream_path": [
+        [78.4805, 30.3778],
+        [78.5100, 30.3200],
+        [78.5500, 30.2600],
+        [78.5980, 30.1460],
+        [78.4700, 30.1150],
+        [78.3200, 30.1000],
+        [78.2676, 30.0869],
+        [78.2100, 30.0200],
+        [78.1642, 29.9457]
+      ],
+      "elevation_m": [630, 560, 500, 455, 420, 390, 365, 335, 314],
+      "terrain": ["gorge", "gorge", "gorge", "valley", "valley", "valley", "hills", "plains", "plains"],
+      "downstream_assets": [
+        {"name": "Devprayag", "type": "town", "waypoint_index": 3, "population_estimate": 2500, "has_river_crossing": true},
+        {"name": "Rishikesh", "type": "city", "waypoint_index": 6, "population_estimate": 100000, "has_river_crossing": true},
+        {"name": "Haridwar", "type": "city", "waypoint_index": 8, "population_estimate": 230000, "has_river_crossing": true}
+      ],
+      "notes": "One of the tallest dams in India; sits in the seismically active Himalayan zone relevant to the PS's glacial-lake / landslide-dam scenarios. downstream_path now follows the Bhagirathi down to its confluence with the Alaknanda at Devprayag (where it becomes the Ganga), then south through Rishikesh to Haridwar -- the realistic dam-break exposure corridor cited in coverage of Tehri's seismic risk. elevation_m/terrain are hand-estimated (steep Himalayan gorge to Devprayag, easing through Rishikesh, exiting to the Ganga plain at Haridwar) for the routing/depth model. downstream_assets pins these three towns (all real confluence/pilgrimage towns the path already runs through) with rounded population figures and a hand-judged river-crossing flag; see situation_report.py's module docstring."
+    }
+  ]
+}

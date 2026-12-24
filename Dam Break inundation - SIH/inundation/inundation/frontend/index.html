@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inundation — Dam-Break Scenario Viewer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Cesium.js"></script>
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark">◈</span>
+      <span id="brand-name">INUNDATION</span>
+      <span id="brand-sub">dam-break scenario viewer</span>
+    </div>
+    <div id="status-line">
+      <span id="status-dot" class="idle"></span>
+      <span id="status-text">idle — select a case and run a scenario</span>
+    </div>
+  </header>
+
+  <div id="body">
+
+    <aside id="panel">
+
+      <section class="panel-section">
+        <h2>Map</h2>
+        <label class="field-label">Imagery</label>
+        <div class="toggle-row" id="imagery-toggle">
+          <button class="toggle-btn" data-value="osm">Streets</button>
+          <button class="toggle-btn active" data-value="satellite">Satellite</button>
+        </div>
+        <label class="field-label" style="margin-top:12px;">Terrain</label>
+        <div class="toggle-row" id="terrain-toggle">
+          <button class="toggle-btn" data-value="flat">Flat</button>
+          <button class="toggle-btn active" data-value="elevation">Elevation</button>
+        </div>
+        <label class="field-label" style="margin-top:12px;">Camera</label>
+        <div class="toggle-row" id="view-toggle">
+          <button class="toggle-btn active" data-value="regional">Regional (~300km)</button>
+          <button class="toggle-btn" data-value="dam">Focus dam</button>
+        </div>
+        <p id="map-source-note">Imagery &amp; elevation: Esri / OpenStreetMap public tile services — no API key.</p>
+      </section>
+
+      <section class="panel-section">
+        <h2>Case</h2>
+        <label class="field-label" for="dam-select">Dam / reservoir</label>
+        <select id="dam-select"></select>
+        <div id="dam-meta"></div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Breach scenario</h2>
+        <label class="field-label" for="breach-slider">
+          Breach severity — fraction of reservoir released
+        </label>
+        <div id="breach-row">
+          <input type="range" id="breach-slider" min="0.05" max="1" step="0.01" value="0.5" />
+          <span id="breach-value" class="mono">50%</span>
+        </div>
+        <button id="run-btn">Run scenario</button>
+      </section>
+
+      <section class="panel-section" id="readouts-section">
+        <h2>Scenario summary</h2>
+        <div class="readout">
+          <span class="readout-label">Peak breach discharge</span>
+          <span class="readout-value mono" id="peak-discharge">—</span>
+        </div>
+        <div class="readout">
+          <span class="readout-label">Volume released</span>
+          <span class="readout-value mono" id="volume-released">—</span>
+        </div>
+        <div class="readout">
+          <span class="readout-label">Reach length</span>
+          <span class="readout-value mono" id="reach-length">—</span>
+        </div>
+        <div class="readout">
+          <span class="readout-label">Peak depth near dam</span>
+          <span class="readout-value mono" id="peak-depth">—</span>
+        </div>
+        <div class="readout">
+          <span class="readout-label">Max flood width</span>
+          <span class="readout-value mono" id="max-width">—</span>
+        </div>
+        <a id="export-link" href="#" download style="display:none;">Export flood extent (GeoJSON)</a>
+      </section>
+
+      <section class="panel-section" id="model-note">
+        <h2>Model status</h2>
+        <p>
+          Breach peak uses the Froehlich (1995) regression. Downstream
+          routing is Muskingum-Cunge with per-segment celerity from
+          Manning's equation; depth comes from a Manning normal-depth
+          solve, and flood width follows local depth and terrain
+          confinement (gorge/valley/hills/plains) instead of a flat
+          discharge power law. Still a 1D lumped approximation pending
+          the DEM-driven SPH + Delft3D core — see README for the swap
+          plan.
+        </p>
+      </section>
+
+    </aside>
+
+    <main id="viewport-wrap">
+      <div id="cesiumContainer"></div>
+
+      <div id="map-warning" style="display:none;"></div>
+
+      <div id="live-readout">
+        <div class="live-item">
+          <span class="live-label">t</span>
+          <span class="live-value mono" id="live-t">0 min</span>
+        </div>
+        <div class="live-item">
+          <span class="live-label">Q</span>
+          <span class="live-value mono" id="live-q">0 m³/s</span>
+        </div>
+        <div class="live-item">
+          <span class="live-label">area</span>
+          <span class="live-value mono" id="live-area">0 km²</span>
+        </div>
+        <div class="live-item">
+          <span class="live-label">depth</span>
+          <span class="live-value mono" id="live-depth">0 m</span>
+        </div>
+        <div class="live-item">
+          <span class="live-label">front</span>
+          <span class="live-value mono" id="live-front">—</span>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <footer id="timeline-bar">
+    <button id="play-btn" disabled>▶</button>
+    <span id="time-label" class="mono">00:00</span>
+    <input type="range" id="timeline-slider" min="0" max="0" value="0" step="1" disabled />
+    <span id="time-total" class="mono">00:00</span>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
